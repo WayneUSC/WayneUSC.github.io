@@ -36,12 +36,6 @@
       link('#project-poirot', tr('POIROT · Human–robot interaction','POIROT · 人机交互'), 'text-link') +
       link('#project-shakesort', tr('ShakeSort · Robot perception','ShakeSort · 机器人感知'), 'text-link') + '</div></div>';
   }
-  function renderResearch() {
-    el('research').innerHTML = sectionHead('01', S.ui.sec.research, tr('Physical signals → human experience','物理信号 → 人的体验')) +
-      '<p class="research-question">' + t(S.research.intro) + '</p>' +
-      '<div class="pillars">' + S.design.lanes.map(function(p) { return '<article class="pillar"><span class="pn">' + t(p.label) + '</span><h3>' + t(p.title) + '</h3><p>' + t(p.desc) + '</p>' + link('#' + p.target, t(p.evidence) + ' ↗', 'evidence') + '</article>'; }).join('') + '</div>' +
-      '<div class="methods"><strong>' + tr('Across the stack','贯穿研究全流程') + '</strong><span>' + tr('Materials & sensors · Robotic systems · Multimodal learning · Controlled human studies', '材料与传感器 · 机器人系统 · 多模态学习 · 受控人因实验') + '</span></div>';
-  }
   function projectCard(p, featured, compact) {
     var projectLinks = (p.links || []).map(function(l) { var url = l.url; if (p.id === 'poirot' && url === 'poirot/' && lang === 'en') url = 'poirot/en.html'; return link(url, t(l.label) + ' ↗'); }).join('');
     if (p.monitor) projectLinks = '<button class="project-study-link" data-tep-open aria-haspopup="dialog">' + tr('Open monitoring lab','打开交互监测台') + ' ↗</button>' + projectLinks;
@@ -58,7 +52,7 @@
     var highlighted = S.featuredResearch;
     var first = highlighted.map(function(id, i) { var project = S.projects.find(function(p) { return p.id === id; }); return projectCard(project, i < 2, true); }).join('');
     var rest = S.projects.filter(function(p) { return highlighted.indexOf(p.id) === -1 && p.id !== 'habitat'; });
-    el('projects').innerHTML = sectionHead('02', {en:'Selected work',zh:'代表性研究'}, '') + '<div class="featured-projects">' + first + '</div>' +
+    el('projects').innerHTML = sectionHead('01', S.ui.sec.projects) + '<div class="featured-projects">' + first + '</div>' +
       habitatShowcase() +
       '<details class="more-projects"' + (projectsOpen ? ' open' : '') + '><summary>' + tr('More projects & interactive demos', '更多项目与交互演示') + ' <span aria-hidden="true">(' + rest.length + ')</span></summary><div class="proj-grid">' + rest.map(function(p) { return projectCard(p, false, false); }).join('') + '</div></details>';
     el('projects').querySelector('details').addEventListener('toggle', function(e) { projectsOpen = e.target.open; });
@@ -101,7 +95,8 @@
       var firstAuthor = p.authors.indexOf('Wen Chen,') === 0;
       return '<article class="paper"><div class="paper-thumb"><img loading="lazy" src="' + esc(p.img) + '" alt=""></div><div class="paper-meta"><span class="venue-label">' + esc(p.venueShort) + '</span>' + (firstAuthor ? '<span class="author-label">' + tr('First author','第一作者') + '</span>' : '') + '<h3>' + link(p.links[0].url,t(p.title)) + '</h3><p class="authors">' + esc(p.authors).replace(/Wen Chen/g,'<b>Wen Chen</b>').replace(/陈稳/g,'<b>陈稳</b>') + '</p><p class="venue-line">' + t(p.venue) + '</p><div class="pills">' + p.links.map(function(l) { return link(l.url,t(l.label) + ' ↗','pill link'); }).join('') + '<button class="cite-button" data-paper="' + S.publications.indexOf(p) + '">' + tr('Cite','引用') + '</button></div></div></article>';
     }).join('');
-    el('publications').innerHTML = sectionHead('03', S.ui.sec.publications, tr('Selected for research relevance','按研究相关性精选')) + '<div class="pub-tools"><div class="pub-tabs" role="group" aria-label="' + tr('Publication selection','论文筛选') + '">' + ['selected','all'].map(function(tab) { return '<button class="pub-tab' + (pubTab === tab ? ' active' : '') + '" data-tab="' + tab + '" aria-pressed="' + (pubTab === tab) + '">' + t(tab === 'all' ? S.ui.all : S.ui.selected) + '</button>'; }).join('') + '</div>' + link(S.profile.links[0].url,tr('View on Google Scholar ↗','在谷歌学术查看 ↗'),'text-link') + '</div><div class="paper-list">' + papers + '</div>' + renderManuscripts();
+    el('publications').innerHTML = sectionHead('02', S.ui.sec.publications, tr('Selected for research relevance','按研究相关性精选')) + '<div class="pub-tools"><div class="pub-tabs" role="group" aria-label="' + tr('Publication selection','论文筛选') + '">' + ['selected','all'].map(function(tab) { return '<button class="pub-tab' + (pubTab === tab ? ' active' : '') + '" data-tab="' + tab + '" aria-pressed="' + (pubTab === tab) + '">' + t(tab === 'all' ? S.ui.all : S.ui.selected) + '</button>'; }).join('') + '</div>' + link(S.profile.links[0].url,tr('View on Google Scholar ↗','在谷歌学术查看 ↗'),'text-link') + '</div><div class="paper-list">' + papers + '</div>' + renderManuscripts() +
+      '<p class="profile-link">' + link('assets/docs/Wen_Chen_Academic_CV.pdf', tr('Full publication and manuscript list in my CV (PDF)', '完整论文及在审稿件列表（简历 PDF）'), 'text-link') + '</p>';
     el('publications').querySelectorAll('.pub-tab').forEach(function(button) { button.addEventListener('click',function() { pubTab = button.dataset.tab; renderPublications(true); announce(tr('Showing ' + listCount() + ' publications','显示 ' + listCount() + ' 篇论文')); }); });
     el('publications').querySelectorAll('.cite-button').forEach(function(button) { button.addEventListener('click',function() { showCitation(S.publications[Number(button.dataset.paper)]); }); });
     if (focusTab) el('publications').querySelector('[data-tab="' + pubTab + '"]').focus({preventScroll:true});
@@ -125,14 +120,14 @@
   }
   function renderExperience() {
     function timeline(items) { return items.map(function(i) { return '<div class="tl-item"><div class="when">' + t(i.when) + '</div><div><div class="what">' + t(i.what) + '</div><div class="where">' + t(i.where) + '</div></div></div>'; }).join(''); }
-    el('experience').innerHTML = sectionHead('04',S.ui.sec.experience) + '<p class="xp-intro">' + t(S.design.background) + '</p><div class="xp-grid"><div class="xp-col"><h3>' + t(S.ui.workTitle) + '</h3>' + timeline(S.experience.work) + '</div><div class="xp-col"><h3>' + t(S.ui.eduTitle) + '</h3>' + timeline(S.experience.education) + '</div></div>' +
+    el('experience').innerHTML = sectionHead('03',S.ui.sec.experience) + '<p class="xp-intro">' + t(S.design.background) + '</p><div class="xp-grid"><div class="xp-col"><h3>' + t(S.ui.workTitle) + '</h3>' + timeline(S.experience.work) + '</div><div class="xp-col"><h3>' + t(S.ui.eduTitle) + '</h3>' + timeline(S.experience.education) + '</div></div>' +
       (S.service && S.service.length ? '<h3 class="service-title">' + tr('Teaching, leadership and peer review','教学、团队领导与同行评审') + '</h3><div class="awards">' +
       S.service.map(function(item) { return '<div class="award"><h4 class="ti">' + t(item.ti) + '</h4><p class="de">' + t(item.de) + '</p></div>'; }).join('') +
       '</div>' : '') + '<p class="profile-link">' + link('research-profile.html?lang=' + lang, tr('Printable research profile','可打印的研究概览'), 'text-link') + '</p>';
   }
   function renderNews() {
     function items(news) { return news.map(function(n) { return '<div class="news-item"><time class="when">' + esc(n.when) + '</time><div class="what">' + t(n) + '</div></div>'; }).join(''); }
-    el('news').innerHTML = sectionHead('05',S.ui.newsTitle) + items(S.news.slice(0,3)) + '<details class="news-archive"' + (newsOpen ? ' open' : '') + '><summary>' + tr('Earlier updates','过往动态') + '</summary>' + items(S.news.slice(3)) + '</details>';
+    el('news').innerHTML = sectionHead('04',S.ui.newsTitle) + items(S.news.slice(0,3)) + '<details class="news-archive"' + (newsOpen ? ' open' : '') + '><summary>' + tr('Earlier updates','过往动态') + '</summary>' + items(S.news.slice(3)) + '</details>';
     el('news').querySelector('details').addEventListener('toggle',function(e) { newsOpen = e.target.open; });
   }
   function renderOutreach() {
@@ -140,7 +135,7 @@
     var o = S.outreach;
     var media = '<img loading="lazy" src="' + esc(o.img) + '" alt="' + esc(t(o.title)) + '">';
     if (o.video) media = '<button type="button" class="project-film-trigger" data-outreach-film aria-haspopup="dialog" aria-label="' + tr('Watch the channel introduction, 32 seconds','观看频道介绍，32 秒') + '">' + media + '<span class="film-label">' + esc(t(o.video.label)) + '</span><span class="film-watch"><span class="film-play-icon" aria-hidden="true">▶</span><span>' + tr('Watch the introduction','观看频道短片') + '</span><span class="film-duration">' + esc(o.video.duration) + '</span></span></button>';
-    el('outreach').innerHTML = sectionHead('06', {en:'Beyond the lab',zh:'实验室之外'}) + '<div class="outreach"><div class="ot-body"><p class="ot-kicker">' + t(o.kicker) + '</p><h3>' + t(o.title) + '</h3><p class="tagline">' + t(o.tagline) + '</p><p class="topics">' + t(o.topics) + '</p>' + link(S.profile.links[3].url,tr('Explore the channel on Bilibili ↗','访问 B 站频道 ↗'),'button outreach-link') + '</div><div class="ot-media">' + media + '</div></div>';
+    el('outreach').innerHTML = sectionHead('05', {en:'Beyond the lab',zh:'实验室之外'}) + '<div class="outreach"><div class="ot-body"><p class="ot-kicker">' + t(o.kicker) + '</p><h3>' + t(o.title) + '</h3><p class="tagline">' + t(o.tagline) + '</p><p class="topics">' + t(o.topics) + '</p>' + link(S.profile.links[3].url,tr('Explore the channel on Bilibili ↗','访问 B 站频道 ↗'),'button outreach-link') + '</div><div class="ot-media">' + media + '</div></div>';
     var trigger = el('outreach').querySelector('[data-outreach-film]');
     if (trigger) trigger.addEventListener('click',function() {
       if (window.ProjectVideo) window.ProjectVideo.open(o.video,lang,trigger);
@@ -148,7 +143,7 @@
     });
   }
   function renderAwards() {
-    el('awards').innerHTML = sectionHead('07',S.ui.sec.awards) + '<div class="awards">' + S.awards.map(function(a) { return '<div class="award"><div class="ti">' + t(a.ti) + '</div><div class="de">' + t(a.de) + '</div></div>'; }).join('') + '</div>';
+    el('awards').innerHTML = sectionHead('06',S.ui.sec.awards) + '<div class="awards">' + S.awards.map(function(a) { return '<div class="award"><div class="ti">' + t(a.ti) + '</div><div class="de">' + t(a.de) + '</div></div>'; }).join('') + '</div>';
   }
   function renderContact() {
     var contacts = [
@@ -161,7 +156,7 @@
     el('contact').querySelectorAll('[data-copy-email]').forEach(function(button) { button.addEventListener('click',function() { copyText(button.dataset.copyEmail,button); }); });
   }
   function renderFooter() { el('footer').innerHTML = '<span>© ' + new Date().getFullYear() + ' Wen Chen · 陈稳</span><div class="f-links">' + S.profile.links.map(function(l) { return link(l.url,t(l.label)); }).join('') + '</div><span>' + tr('Beijing, China · English / 中文','中国 · 北京 · English / 中文') + '</span>'; }
-  function renderAll() { renderNav();renderIntro();renderResearch();renderProjects();renderPublications();renderExperience();renderNews();renderOutreach();renderAwards();renderContact();renderFooter(); }
+  function renderAll() { renderNav();renderIntro();renderProjects();renderPublications();renderExperience();renderNews();renderOutreach();renderAwards();renderContact();renderFooter(); }
   function setLang(next) { lang = next;
     var currentUrl = new URL(location.href);
     if (currentUrl.searchParams.has('lang') && currentUrl.searchParams.get('lang') !== lang) {

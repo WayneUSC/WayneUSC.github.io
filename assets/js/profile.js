@@ -68,7 +68,8 @@
       ' · ' + link(site.profile.links[0].url, label('Google Scholar','谷歌学术')) + ' · ' + link(site.profile.links[1].url, 'GitHub') + '</p>' +
       section(label('Research interests','研究兴趣'), '<p>' + translate(site.design.lead) + '</p>') +
       section(label('Selected research','代表性研究'), site.featuredResearch.map(selectedProject).join('')) +
-      section(label('Selected publications','代表性论文'), selectedPapers.map(paper).join('')) +
+      section(label('Selected publications','代表性论文'), selectedPapers.map(paper).join('') +
+        '<p>' + link('assets/docs/Wen_Chen_Academic_CV.pdf', label('Full publication and manuscript list in my CV (PDF)', '完整论文及在审稿件列表（简历 PDF）')) + '</p>') +
       (site.manuscripts && site.manuscripts.length ? section(label('Manuscript under review','在审稿件'), site.manuscripts.map(paper).join('')) : '') +
       section(translate(site.ui.workTitle), timeline(site.experience.work)) +
       section(translate(site.ui.eduTitle), timeline(site.experience.education)) +

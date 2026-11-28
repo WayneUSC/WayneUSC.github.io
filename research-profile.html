@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research Profile | Wen Chen · 陈稳</title>
-<meta name="description" content="Wen (Wayne) Chen studies how robots sense objects through physical interaction and how people interpret robot behavior. Explore POIROT, ShakeSort, and his work on how people understand a robot’s state.">
+<meta name="description" content="Wen (Wayne) Chen studies how robots infer hidden object properties and when a robot should clarify its task state to a person. His work includes POIROT (HRI 2026) and ShakeSort.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Research profile | Wen Chen (陈稳)">
-<meta property="og:description" content="Wen (Wayne) Chen studies how robots sense objects through physical interaction and how people interpret robot behavior. Explore POIROT, ShakeSort, and his work on how people understand a robot’s state.">
+<meta property="og:description" content="Wen (Wayne) Chen studies how robots infer hidden object properties and when a robot should clarify its task state to a person. His work includes POIROT (HRI 2026) and ShakeSort.">
 <meta property="og:url" content="https://wayneusc.github.io/research-profile.html">
 <meta property="og:image" content="https://wayneusc.github.io/assets/img/poirot-film-poster.jpg">
 <meta property="og:image:alt" content="POIROT at the table with players during a mystery game study.">
@@ -18,27 +18,45 @@
 html:not(.site-enhanced) .tools button{display:none}
 </style>
 <script src="assets/js/content.js?v=20261129-academic" defer></script>
-<script src="assets/js/academic.js?v=20261129-cv" defer></script>
-<script src="assets/js/profile.js?v=20261129-cv" defer></script>
+<script src="assets/js/academic.js?v=research-feedback-20261129" defer></script>
+<script src="assets/js/profile.js?v=research-feedback-20261129" defer></script>
 </head>
 <body>
 <nav class="tools" aria-label="Profile controls"><a href="./" id="homeLink">← Homepage</a><a class="primary" id="profileCv" href="assets/docs/Wen_Chen_Academic_CV.pdf">CV (PDF)</a><button id="printProfile">Print / Save PDF</button><button id="profileLanguage">中文</button></nav>
 <main class="sheet" id="profile">
   <p class="label">Research profile</p>
   <h1>Wen Chen <span lang="zh">陈稳</span></h1>
+  <p class="role">Research Assistant · SNAIL Lab, The Future Laboratory, Tsinghua University (Nov 2026)</p>
   <p class="contact"><a href="mailto:waynechenrobot@gmail.com">waynechenrobot@gmail.com</a> · <a href="https://scholar.google.com/citations?user=8KDUC5oAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://github.com/WayneUSC">GitHub</a></p>
-  <h2>Research interests</h2><p>I study how robots sense objects through physical interaction and how people interpret robot behavior. My projects combine sensing hardware, robotic prototypes, and human studies.</p>
+  <h2>Research interests</h2><p>I study how robots infer hidden object properties through physical interaction and how people interpret robot behavior. My current work asks when a robot should clarify its task state to a human partner.</p>
   <h2>Selected research</h2>
-  <div class="project"><strong><a href="./#project-poirot">POIROT</a> · HRI 2026</strong><p>First-author full paper and oral presentation. In 12 sessions, players received clues from a tabletop robot or a tablet. Across three measures of player experience, delivery mode had no significant overall effect. Players with more negative prior attitudes toward robots reported lower narrative immersion with robot-delivered cards than with tablet clues.</p><a href="https://github.com/WayneUSC/poirot-hri2026">Code and study materials</a></div>
-  <div class="project"><strong><a href="./#project-shakesort">ShakeSort</a> · Active perception</strong><p>ShakeSort explores how a robot can use shaking and vibration sensing to infer the contents of a sealed box.</p><a href="https://github.com/WayneUSC/shortcut-audit">Sensor-data evaluation toolkit</a></div>
-  <div class="project"><strong><a href="./#project-clsl">Making a robot’s task state legible to people</a></strong><p>This ongoing project explores how a robot’s behavior can help people interpret its state during an interaction.</p></div>
+  <article class="project"><strong><a href="./#project-poirot">POIROT</a></strong> <span class="meta">· HRI 2026 · First-author full paper, oral presentation</span><p>I led the design of a tabletop robot that an operator controlled to deliver clue cards during six-player mystery games. I ran 12 sessions comparing the robot with a tablet and analyzed complete questionnaires from 67 of 72 players. Delivery mode had no significant overall effect across three measures of player experience. Players with more negative prior attitudes toward robots reported lower narrative immersion with robot-delivered cards than with tablet clues.</p></article>
+  <article class="project"><strong><a href="./#project-shakesort">ShakeSort</a></strong> <span class="meta">· First author · Under review at ICRA 2027</span><p>I designed a UR5 study comparing pressure, vibration, sound, and wrist force/torque over 20 boxes and four recording sessions. I tested on previously unseen boxes and sessions and checked whether models relied on recording order. With the same random forest settings, sound scored 90.8% and pressure 87.5% balanced accuracy on four-class recognition. For pure liquids versus solid–liquid mixtures, pressure scored 97.9% and sound 79.4%.</p></article>
+  <article class="project"><strong><a href="./#project-clsl">Making a robot’s task state legible to people</a></strong> <span class="meta">· Study in development</span><p>I developed a Bayesian model that estimates how a person understands a robot’s task state and chooses when to clarify it. I built a simulation and a five-state experiment in jsPsych for a planned study of state recognition and confidence.</p></article>
+  <article class="project"><strong><a href="./#project-lumie">Lumie</a></strong><p>I led the interaction software for a five-degree-of-freedom desk lamp. It predicts users’ intentions as they speak and coordinates speech, lighting, and motion when they interrupt.</p></article>
   <h2>Selected publications</h2>
-  <article class="paper"><a class="title" href="https://doi.org/10.1145/3757279.3788663">POIROT: Investigating Direct Tangible vs. Digitally Mediated Interaction and Attitude Moderation in Multi-party Murder Mystery Games</a><p class="venue">ACM/IEEE HRI 2026 · Full paper, oral presentation</p></article>
-  <article class="paper"><a class="title" href="https://doi.org/10.1109/CoG67430.2026.11778887">Cultivating Connections: A Tangible Tabletop Game for Older Adults’ Social Engagement</a><p class="venue">IEEE Conference on Games 2026</p></article>
-  <article class="paper"><a class="title" href="https://doi.org/10.1145/3742414.3794710">AIoT Smart Home Automation Architecture: Autonomous Decision-Making Powered by Multimodal Large Language Models (MLLMs)</a><p class="venue">IUI Companion 2026 · Poster</p></article>
-  <article class="paper"><a class="title" href="https://www.ichec2026.com/downloads/program/ICHEC%202026%20Program%20Book.pdf#page=13">A Multimodal Automotive Touchscreen Integrating Electrostatic, Ultrasonic, and Piezoelectric Haptic Feedback for Enhanced In-Vehicle Interaction</a><p class="venue">ICHEC 2026 · Full paper · Conference program</p></article>
-  <h2>Research experience</h2><p>My work as a <a href="https://thfl.tsinghua.edu.cn/en/yjdw/jzg/Central_Organization/Human_Computer_Interaction__and_User_Experience/Research_Assistant/wenchen.htm">Research Assistant at The Future Laboratory, Tsinghua University</a> includes POIROT and smart-home sensing. I also co-founded Kaiwu Robotics.</p>
-  <h2>Education</h2><p><strong>University of Southern California</strong><br>M.S., Computer Science (2021)<br>M.S., Chemical Engineering (2018)</p><p><strong>Nanjing Tech University</strong><br>Undergraduate studies (2015)</p>
+  <article class="paper"><div class="title"><a href="https://doi.org/10.1145/3757279.3788663">POIROT: Investigating Direct Tangible vs. Digitally Mediated Interaction and Attitude Moderation in Multi-party Murder Mystery Games</a></div><p class="authors"><strong>Wen Chen</strong>, Rongxi Chen, Shankai Chen, Huiyang Gong, Minghui Guo, Yingri Xu, Xintong Wu, Xinyi Fu</p><p class="venue">ACM/IEEE HRI 2026 · Full paper, oral presentation</p></article>
+  <article class="paper"><div class="title"><a href="https://doi.org/10.1109/CoG67430.2026.11778887">Cultivating Connections: A Tangible Tabletop Game for Older Adults’ Social Engagement</a></div><p class="authors">Yirui Zuo, Yaxin Zhu, <strong>Wen Chen</strong>, Ziqiang Yan, Jiachen Du, Longtao Gai, Xinyi Fu</p><p class="venue">IEEE Conference on Games 2026</p></article>
+  <article class="paper"><div class="title"><a href="https://doi.org/10.1145/3742414.3794710">AIoT Smart Home Automation Architecture: Autonomous Decision-Making Powered by Multimodal Large Language Models (MLLMs)</a></div><p class="authors">He Zhang, Yuewen Zhang, Bochen Li, <strong>Wen Chen</strong>, Yueyan Liu, Qianyao Xu, Xinyi Fu</p><p class="venue">IUI Companion 2026 · Poster</p></article>
+  <article class="paper"><div class="title">A Multimodal Automotive Touchscreen Integrating Electrostatic, Ultrasonic, and Piezoelectric Haptic Feedback for Enhanced In-Vehicle Interaction</div><p class="authors">Tiande Mo, Qi Zhang, Kening Zhu, Yang Jiao, Xinyi Fu, <strong>Wen Chen</strong>, Yong Lyu</p><p class="venue">ICHEC 2026 · Full paper · <a href="https://www.ichec2026.com/downloads/program/ICHEC%202026%20Program%20Book.pdf#page=13">Program, p. 13</a></p></article>
+  <h3>Manuscript under review</h3><article class="paper"><div class="title">ShakeSort: Task-Dependent Sensing Pathways for Hidden Content Perception by Robotic Shaking</div><p class="authors"><strong>Wen Chen</strong>, Junjie Yi, Tong Sun, Liwen He, Feilong Li, Rongxi Chen, Zihao Zhou, Xinyi Fu, Jiale Gong</p><p class="venue">Under review at IEEE ICRA 2027.</p></article>
+  <p>For the full list of papers and manuscripts, see my <a href="assets/docs/Wen_Chen_Academic_CV.pdf">academic CV (PDF)</a>. Published work is also listed on <a href="https://scholar.google.com/citations?user=8KDUC5oAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  <h2>Research and industry experience</h2>
+  <p class="meta">Research appointments as of November 2026</p>
+  <p><strong>The Future Laboratory, Tsinghua University</strong> · Oct 2023 – present<br><a href="https://thfl.tsinghua.edu.cn/en/yjdw/jzg/Central_Organization/Human_Computer_Interaction__and_User_Experience/Research_Assistant/wenchen.htm">Research Assistant, SNAIL Lab</a> · Supervised by Xinyi Fu.</p>
+  <p><strong>Kaiwu Robotics</strong> · Jun 2026 – present<br>Co-founder · Algorithms and simulation. I developed WuSyn, a system that maps indoor scenes from a single camera and links objects to evidence about their physical properties.</p>
+  <p><strong>New Jersey Institute of Technology</strong> · Aug 2022 – May 2023<br>Research Assistant · Lab director Cong Wang. I implemented TRACLUS to segment and cluster motion trajectories.</p>
+  <p><strong>Interaction Lab, University of Southern California</strong> · Oct 2019 – May 2021<br>Volunteer Researcher · Lab director Maja Matarić. I implemented face tracking and gaze control for a social robot and extracted face and body landmarks for studies of trust in group interaction.</p>
+  <h2>Education</h2>
+  <p><strong>University of Southern California</strong><br>M.S., Computer Science (May 2021)<br>M.S., Chemical Engineering (May 2018)</p>
+  <p><strong>Nanjing Tech University, College of Pujiang</strong><br>Bachelor’s degree, Chemical Engineering and Technology (Jun 2015)</p>
+  <h2>Teaching, leadership and peer review</h2>
+  <p><strong>Peer review.</strong> ACM/IEEE HRI 2027, ACM CHI 2026, ACM CSCW 2025, and ICHEC 2025.</p>
+  <p><strong>Teaching.</strong> Teaching Assistant for Affective Computing at Tsinghua University (Spring 2025). I redesigned the statistics seminars and supervised course projects.</p>
+  <p><strong>Mentoring.</strong> I mentored an undergraduate in psychology and human factors through Tsinghua’s Student Research Training program.</p>
+  <p><strong>RoboLeague.</strong> Captain, Power Future humanoid robot soccer team (2026). I coordinated the hardware and algorithms groups and traced communication delays to ROS 2 nodes.</p>
+  <h2>Patent and awards</h2>
+  <p>Table Lamp (Lumie) · Chinese design patent CN 310056050 S. Xinyi Fu, Wen Chen, and Yueyan Liu. Granted June 26, 2026. Assigned to Tsinghua University.</p><p>First place, Machine Learning Project Competition, University of Southern California (2021).</p><p>Third Prize (team), Haptic Technology and Applications Competition, China (International) Sensor Innovation and Entrepreneurship Competition (2026).</p>
   <p class="footer"><a href="assets/docs/Wen_Chen_Academic_CV.pdf">Academic CV (PDF)</a> · <a href="./">Homepage</a></p>
 </main>
 </body></html>

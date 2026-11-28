@@ -89,10 +89,10 @@ HostOS follows POIROT in selected work as an ongoing software research prototype
 
 ## Edit and preview
 
-- `assets/js/content.js`: bilingual records and presentation copy (`SITE.design`). Stable project IDs and curated summaries are at the bottom. Display overrides are intentional; edit them when updating the underlying record.
+- `assets/js/content.js` contains the base portfolio records. Edit `assets/js/academic.js` for the bilingual academic highlights, roles, publications and service shared by the homepage and printable profile.
 - `assets/js/app.js`: homepage rendering and interactions.
 - `assets/css/site.css`: layout, typography, responsive and print styles.
-- `index.html`: page shell, canonical URL, existing social preview metadata and structured data.
+- `index.html` and `research-profile.html` also include readable English content for browsers without JavaScript. Update both when an academic detail changes.
 - `research-profile.html` and `assets/js/profile.js`: printable research summary using the same content source. This is a research profile, not a replacement for a complete CV.
 - `poirot/`: existing English and Chinese detective-game demos; unchanged by this redesign.
 - `assets/js/habitat.js`, `assets/js/habitat-v2-renderer.js`, `assets/js/habitat-v2-kit.js`, `assets/css/habitat.css`: native SNAIL Lab preview and viewer; `habitat-renderer.js` supplies the shared model and compatibility renderer.
@@ -115,8 +115,8 @@ For a complete return to the original site without rewriting Git history, make a
 
 ## Content maintenance notes
 
-- Add an approved CV file and a real link if a full CV is available. No missing CV download is advertised.
-- The owner confirmed on September 8, 2026 that the 2014 RSC Advances paper is his work. It remains in the full publication list as part of his materials research background; the topical selection focuses on HRI, CoG, IUI Companion, and the conditionally accepted ICHEC paper.
+- Both pages link to the public three-page CV at `assets/docs/Wen_Chen_Academic_CV.pdf`. When replacing it, check the dates, affiliations, publication statuses and study results in the shared academic records and the two static pages.
+- The owner confirmed on September 8, 2026 that the 2014 RSC Advances paper is his work. It remains in the full publication list as part of his materials research background; the topical selection covers HRI, CoG, IUI Companion and ICHEC. The ICHEC 2026 program lists the automotive touchscreen paper in the Full Paper session on page 13.
 - Planned tactile-mapping research stays labeled as planned. Platform and bio-inspired sensing descriptions express research scope rather than unverified benchmark results.
 - Outreach counts from the previous content are retained in the data but omitted from the redesigned presentation because their measurement date was not supplied.
 - Future news, positions, paper status, and project results should be updated from verified sources. No PhD intake year or availability window is assumed.
