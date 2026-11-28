@@ -73,6 +73,7 @@
       (site.manuscripts && site.manuscripts.length ? section(label('Manuscript under review','在审稿件'), site.manuscripts.map(paper).join('')) : '') +
       section(translate(site.ui.workTitle), timeline(site.experience.work)) +
       section(translate(site.ui.eduTitle), timeline(site.experience.education)) +
+      section(label('Independent project','独立项目'), selectedProject('hostos')) +
       (site.service && site.service.length ? section(label('Teaching, leadership and peer review','教学、团队领导与同行评审'), activities(site.service)) : '') +
       section(translate(site.ui.sec.awards), activities(site.awards)) +
       '<div class="footer">' + link('assets/docs/Wen_Chen_Academic_CV.pdf', label('Academic CV (PDF)','学术简历 (PDF)')) +
