@@ -1,19 +1,88 @@
-(function(){
+/* Printable research profile, using the same records as the homepage. */
+(function () {
   'use strict';
-  var S=window.SITE,lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
-  function t(x){return typeof x==='string'?x:x[lang]||x.en;}
-  function tr(en,zh){return lang==='zh'?zh:en;}
-  function e(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function render(){
-    document.documentElement.lang=lang;
-    document.getElementById('homeLink').textContent=tr('← Homepage','← 返回主页');
-    document.getElementById('printProfile').textContent=tr('Print / Save PDF','打印 / 保存为 PDF');
-    document.getElementById('profileLanguage').textContent=tr('中文','English');
-    function timeline(items){return items.map(function(i){return '<div class="row"><span class="date">'+t(i.when)+'</span><div><strong>'+t(i.what)+'</strong><br><span class="meta">'+t(i.where)+'</span></div></div>';}).join('');}
-    var papers=S.publications.filter(function(p){return p.selected;}).sort(function(a,b){return a.venueShort==='HRI 2026'?-1:b.venueShort==='HRI 2026'?1:0;});
-    document.getElementById('profile').innerHTML='<p class="label">'+tr('Research profile','研究概览')+'</p><h1>Wen Chen <span>陈稳 · Wayne</span></h1><p class="role">'+t(S.profile.role)+'</p><p class="contact">'+tr('Academic','学术联系')+': <a href="mailto:'+e(S.profile.info.email)+'">'+e(S.profile.info.email)+'</a><br>Kaiwu Robotics: <a href="mailto:'+e(S.profile.info.companyEmail)+'">'+e(S.profile.info.companyEmail)+'</a><br><a href="https://wayneusc.github.io/">wayneusc.github.io</a><br><a href="'+S.profile.links[0].url+'">Google Scholar</a> · <a href="https://github.com/WayneUSC">GitHub</a> · '+tr('Beijing, China','中国 · 北京')+'</p><h2>'+tr('Research interests','研究兴趣')+'</h2><p>'+t(S.design.lead)+'</p><p>'+t(S.design.background)+'</p><h2>'+tr('Selected research','代表性研究')+'</h2>'+['poirot','hostos','clsl','shakesort','lumie','bionic-haptics'].map(function(id){var p=S.projects.find(function(p){return p.id===id;});return '<div class="project"><strong>'+t(p.title)+'</strong> <span class="meta">— '+t(p.displayFlag||p.flag)+'</span><p>'+t(p.summary)+'</p></div>';}).join('')+'<h2>'+tr('Selected publications','代表性论文')+'</h2>'+papers.map(function(p){var primary=p.links[0].url;if(!/^https?:/.test(primary))primary='https://wayneusc.github.io/'+primary;return '<article class="paper"><div class="title">'+t(p.title)+'</div><p class="authors">'+e(p.authors).replace(/Wen Chen/g,'<b>Wen Chen</b>')+'</p><p class="venue">'+t(p.venue)+'</p><a href="'+e(primary)+'">'+e(primary)+'</a></article>';}).join('')+'<h2>'+t(S.ui.workTitle)+'</h2>'+timeline(S.experience.work)+'<h2>'+t(S.ui.eduTitle)+'</h2>'+timeline(S.experience.education)+'<div class="footer">'+tr('Research profile · November 2026 · Full project and publication lists: ','研究概览 · 2026 年 11 月 · 完整项目与论文列表：')+'<a href="https://wayneusc.github.io/">wayneusc.github.io</a></div>';
+  var site = window.SITE;
+  if (!site) return;
+  var language = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+
+  function translate(value) {
+    return typeof value === 'string' ? value : value[language] || value.en;
   }
-  document.getElementById('printProfile').addEventListener('click',function(){window.print();});
-  document.getElementById('profileLanguage').addEventListener('click',function(){lang=lang==='en'?'zh':'en';history.replaceState(null,'','?lang='+lang);render();});
+  function label(english, chinese) {
+    return language === 'zh' ? chinese : english;
+  }
+  function escape(value) {
+    return String(value).replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c];
+    });
+  }
+  function link(url, text) {
+    if (url.startsWith('#project-')) url = './?lang=' + language + url;
+    return '<a href="' + escape(url) + '">' + text + '</a>';
+  }
+  function section(title, contents) {
+    return '<h2>' + title + '</h2>' + contents;
+  }
+  function timeline(items) {
+    return items.map(function(item) {
+      return '<div class="row"><span class="date">' + translate(item.when) + '</span><div><strong>' +
+        translate(item.what) + '</strong><br><span class="meta">' + translate(item.where) + '</span></div></div>';
+    }).join('');
+  }
+  function selectedProject(id) {
+    var project = site.projects.find(function(item) { return item.id === id; });
+    var researchLinks = (project.links || []).map(function(item) {
+      var url = item.url;
+      if (id === 'poirot' && url === 'poirot/' && language === 'en') url = 'poirot/en.html';
+      return link(url, translate(item.label));
+    });
+    return '<article class="project"><strong>' + translate(project.title) + '</strong> <span class="meta">· ' +
+      translate(project.displayFlag || project.flag) + '</span><p>' + translate(project.summary || project.desc) +
+      '</p>' + (researchLinks.length ? '<p class="meta">' + researchLinks.join(' · ') + '</p>' : '') + '</article>';
+  }
+  function paper(record) {
+    var links = (record.links || []).map(function(item) { return link(item.url, translate(item.label)); });
+    return '<article class="paper"><div class="title">' + translate(record.title) + '</div><p class="authors">' +
+      escape(record.authors).replace(/Wen Chen/g,'<b>Wen Chen</b>') + '</p><p class="venue">' +
+      translate(record.venue) + '</p>' + links.join(' · ') + '</article>';
+  }
+  function activities(records) {
+    return records.map(function(item) {
+      return '<div class="project"><strong>' + translate(item.ti) + '</strong><p>' + translate(item.de) + '</p></div>';
+    }).join('');
+  }
+  function render() {
+    document.documentElement.lang = language;
+    var homeLink = document.getElementById('homeLink');
+    homeLink.textContent = label('← Homepage', '← 返回主页');
+    homeLink.href = './?lang=' + language;
+    document.getElementById('profileCv').textContent = label('Request CV', '索取学术简历');
+    document.getElementById('printProfile').textContent = label('Print profile', '打印研究概览');
+    document.getElementById('profileLanguage').textContent = label('中文', 'English');
+    var email = site.profile.info.email;
+    var selectedPapers = site.publications.filter(function(item) { return item.selected; })
+      .sort(function(a, b) { return Number(b.venueShort === 'HRI 2026') - Number(a.venueShort === 'HRI 2026'); });
+    document.getElementById('profile').innerHTML =
+      '<p class="label">' + label('Research profile', '研究概览') + '</p><h1>Wen Chen <span>陈稳 · Wayne</span></h1>' +
+      '<p class="role">' + translate(site.profile.role) + '</p><p class="contact">' + link('mailto:' + email, escape(email)) +
+      ' · ' + link(site.profile.links[0].url, label('Google Scholar','谷歌学术')) + ' · ' + link(site.profile.links[1].url, 'GitHub') + '</p>' +
+      section(label('Research interests','研究兴趣'), '<p>' + translate(site.design.lead) + '</p>') +
+      section(label('Selected research','代表性研究'), site.featuredResearch.map(selectedProject).join('')) +
+      section(label('Selected publications','代表性论文'), selectedPapers.map(paper).join('')) +
+      (site.manuscripts && site.manuscripts.length ? section(label('Manuscript under review','在审稿件'), site.manuscripts.map(paper).join('')) : '') +
+      section(translate(site.ui.workTitle), timeline(site.experience.work)) +
+      section(translate(site.ui.eduTitle), timeline(site.experience.education)) +
+      (site.service && site.service.length ? section(label('Teaching, leadership and peer review','教学、团队领导与同行评审'), activities(site.service)) : '') +
+      section(translate(site.ui.sec.awards), activities(site.awards)) +
+      '<div class="footer">' + link('mailto:' + email + '?subject=Academic%20CV', label('Request academic CV','索取学术简历')) +
+      ' · ' + link('./?lang=' + language, label('Full project and publication lists','完整项目与论文列表')) + '</div>';
+  }
+  document.getElementById('printProfile').addEventListener('click', function() { window.print(); });
+  document.getElementById('profileLanguage').addEventListener('click', function() {
+    language = language === 'en' ? 'zh' : 'en';
+    history.replaceState(null, '', '?lang=' + language);
+    render();
+  });
   render();
+  document.documentElement.classList.add('site-enhanced');
 })();

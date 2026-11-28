@@ -351,6 +351,25 @@ dialog::backdrop { background: rgba(0,0,0,.3); backdrop-filter: blur(4px); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* Keep the research links reachable before the project archive on small screens. */
+[id^="project-"] { scroll-margin-top: 84px; }
+.research-shortcuts { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.research-shortcuts a { white-space: normal; }
+.portrait figcaption { justify-content: flex-end; }
+.service-title, .manuscripts { margin-top: 40px; }
+.service-title, .manuscripts h3 { margin-bottom: 20px; }
+.manuscripts { padding-top: 24px; border-top: 1px solid var(--line); }
+.manuscripts article { max-width: 78ch; }
+.manuscripts h4 { margin: 0 0 6px; font-size: var(--type-paper); line-height: 1.4; }
+.manuscripts p, .award .de { margin: 4px 0; }
+.manuscripts p { color: var(--muted); font-size: var(--type-meta); }
+.profile-link { margin: 26px 0 0; }
+.footer { padding-right: 60px; }
+
+@media (max-width: 650px) {
+  .back-to-top { display: none; }
+}
+
 @media print {
   :root { --type-hero: 30pt; --type-section: 20pt; --type-project: 15pt; --type-subtitle: 12pt; --type-paper: 11pt; --type-body: 10pt; --type-meta: 9pt; --section-space: 22px; }
   .container { width: 100%; }
