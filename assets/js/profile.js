@@ -56,7 +56,7 @@
     var homeLink = document.getElementById('homeLink');
     homeLink.textContent = label('← Homepage', '← 返回主页');
     homeLink.href = './?lang=' + language;
-    document.getElementById('profileCv').textContent = label('Request CV', '索取学术简历');
+    document.getElementById('profileCv').textContent = label('CV (PDF)', '学术简历 (PDF)');
     document.getElementById('printProfile').textContent = label('Print profile', '打印研究概览');
     document.getElementById('profileLanguage').textContent = label('中文', 'English');
     var email = site.profile.info.email;
@@ -74,7 +74,7 @@
       section(translate(site.ui.eduTitle), timeline(site.experience.education)) +
       (site.service && site.service.length ? section(label('Teaching, leadership and peer review','教学、团队领导与同行评审'), activities(site.service)) : '') +
       section(translate(site.ui.sec.awards), activities(site.awards)) +
-      '<div class="footer">' + link('mailto:' + email + '?subject=Academic%20CV', label('Request academic CV','索取学术简历')) +
+      '<div class="footer">' + link('assets/docs/Wen_Chen_Academic_CV.pdf', label('Academic CV (PDF)','学术简历 (PDF)')) +
       ' · ' + link('./?lang=' + language, label('Full project and publication lists','完整项目与论文列表')) + '</div>';
   }
   document.getElementById('printProfile').addEventListener('click', function() { window.print(); });

@@ -7,6 +7,7 @@
   function project(id) { return site.projects.find(function(p) { return p.id === id; }); }
   function paper(venue) { return site.publications.find(function(p) { return p.venueShort === venue; }); }
 
+  site.profile.info.email = 'waynechenrobot@gmail.com';
   site.featuredResearch = ['poirot', 'shakesort', 'clsl', 'lumie'];
   site.design.headline = bilingual('Human–robot interaction and active perception', '人机交互与主动感知');
   site.design.lead = bilingual(

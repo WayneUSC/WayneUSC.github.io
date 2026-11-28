@@ -29,7 +29,7 @@
       '<h1 id="profileName">' + p.name + '<span class="zh">' + p.nameZh + '</span></h1><p class="alias">' + tr('Also known as Wayne', '也可以叫我 Wayne') + '</p>' +
       '<p class="headline">' + t(S.design.headline) + '</p><p class="lead">' + t(S.design.lead) + '</p><p class="role">' + t(p.role) + '</p>' +
       '<div class="hero-actions">' + link('#projects', tr('Selected research', '代表性研究'), 'button primary') +
-      link('mailto:' + p.info.email + '?subject=Academic%20CV', tr('Request CV', '索取学术简历'), 'button') +
+      link('assets/docs/Wen_Chen_Academic_CV.pdf', tr('CV (PDF)', '学术简历 (PDF)'), 'button') +
       link(p.links[0].url, tr('Google Scholar','谷歌学术'), 'button') + '</div></div>' +
       '<figure class="portrait"><img src="assets/img/avatar.jpg" width="310" height="350" fetchpriority="high" alt="' + tr('Portrait of Wen Chen','陈稳的肖像') + '"><figcaption><span class="location">' + tr('Beijing, China','中国 · 北京') + '</span></figcaption></figure></div>' +
       '<div class="research-ribbon"><span class="label">' + tr('Research projects','研究项目') + '</span><div class="research-shortcuts">' +
