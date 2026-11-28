@@ -6,7 +6,7 @@
 
   site.profile.role = bilingual('Research Assistant · SNAIL Lab, The Future Laboratory, Tsinghua University', '研究助理 · 清华大学未来实验室 SNAIL Lab');
   var lab = site.experience.work.find(function(item) { return item.where.en.includes('SNAIL Lab'); });
-  lab.when = bilingual('Oct 2023 – present', '2023 年 10 月至今');
+  lab.when = bilingual('Nov 2023 – present', '2023 年 11 月至今');
 
   var hostos = project('hostos');
   hostos.flag = bilingual('Software prototype · Simulation study', '软件原型 · 仿真实验');
