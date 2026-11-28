@@ -4,6 +4,10 @@
   function bilingual(en, zh) { return {en: en, zh: zh}; }
   function project(id) { return site.projects.find(function(item) { return item.id === id; }); }
 
+  site.design.background = bilingual(
+    'My path from chemical engineering to robotics took me to the USC Interaction Lab, where I worked on social robot gaze, and to Tsinghua’s SNAIL Lab, where I studied how people interact with robots in group settings.',
+    '从化学工程转向机器人研究后，我在南加州大学交互实验室研究社交机器人的视线控制，随后在清华大学 SNAIL Lab 研究人们在群体情境中如何与机器人互动。');
+
   site.profile.role = bilingual('Research Assistant · SNAIL Lab, The Future Laboratory, Tsinghua University', '研究助理 · 清华大学未来实验室 SNAIL Lab');
   var lab = site.experience.work.find(function(item) { return item.where.en.includes('SNAIL Lab'); });
   lab.when = bilingual('Oct 2023 – present', '2023 年 10 月至今');
