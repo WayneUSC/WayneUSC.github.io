@@ -438,12 +438,12 @@ window.SITE = {
         where: { en: "USC Interaction Lab", zh: "南加州大学 交互实验室" } }
     ],
     education: [
-      { when: "2019.01 – 2021.05", what: { en: "M.S. in Computer Science", zh: "计算机科学 硕士" },
+      { when: { en: "May 2021", zh: "2021 年 5 月" }, what: { en: "Master of Science in Computer Science", zh: "理学硕士（计算机科学）" },
         where: { en: "University of Southern California", zh: "南加州大学（USC）" } },
-      { when: "2016 – 2018", what: { en: "M.S. in Chemical Engineering", zh: "化学工程 硕士" },
+      { when: { en: "May 2018", zh: "2018 年 5 月" }, what: { en: "Master of Science in Chemical Engineering", zh: "理学硕士（化学工程）" },
         where: { en: "University of Southern California", zh: "南加州大学（USC）" } },
-      { when: "2010 – 2015", what: { en: "B.S. in Chemical Engineering", zh: "化学工程 学士" },
-        where: { en: "Nanjing Tech University", zh: "南京工业大学" } }
+      { when: { en: "Jun 2015", zh: "2015 年 6 月" }, what: { en: "Bachelor’s degree in Chemical Engineering and Technology", zh: "学士（化学工程与工艺）" },
+        where: { en: "Nanjing Tech University, College of Pujiang", zh: "南京工业大学浦江学院" } }
     ]
   },
 

@@ -41,10 +41,6 @@
      where: bilingual('Interaction Lab, University of Southern California · Lab director: Maja Matarić<br>Implemented real-time face tracking and gaze control for a social robot in group interactions.',
                       '南加州大学交互实验室 · 实验室负责人：Maja Matarić<br>为多人交互场景中的社交机器人实现实时人脸跟踪和视线控制。')}
   ];
-  var undergraduate = site.experience.education.find(function(row) { return row.where.en === 'Nanjing Tech University'; });
-  undergraduate.where = bilingual('Nanjing Tech University, College of Pujiang', '南京工业大学浦江学院');
-  undergraduate.what = bilingual('Bachelor’s degree, Chemical Engineering and Technology', '化学工程与工艺，学士');
-  undergraduate.when = bilingual('Jun 2015', '2015 年 6 月');
 
   var materials = resource('Code and study materials', '代码与实验材料', 'https://github.com/WayneUSC/poirot-hri2026');
   var poirot = project('poirot');
