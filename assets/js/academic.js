@@ -32,7 +32,7 @@
      what: bilingual('Co-founder · Algorithms and simulation', '联合创始人 · 算法与仿真'),
      where: bilingual('Kaiwu Robotics<br>Developed WuSyn to reconstruct indoor scenes from single-camera video and link objects to evidence about their physical properties for robot planning.',
                       'Kaiwu Robotics<br>开发 WuSyn，从单目视频重建室内场景，将物体及其物理属性的证据关联起来，用于机器人任务规划。')},
-    {when: bilingual('Aug 2022 – May 2023', '2022 年 8 月至 2023 年 5 月'),
+    {when: bilingual('Sept 2022 – May 2023', '2022 年 9 月至 2023 年 5 月'),
      what: bilingual('Research Assistant', '研究助理'),
      where: bilingual('New Jersey Institute of Technology<br>Implemented TRACLUS to segment motion trajectories, cluster similar path segments and filter noise.',
                       '新泽西理工学院<br>实现 TRACLUS 轨迹聚类算法，将运动路径分段、聚类相似片段并滤除噪声。')},
